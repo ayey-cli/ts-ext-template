@@ -1,18 +1,23 @@
 # Setup Guide
 
-## Install dev tools
+## Requirements
 
-- node
+- Node.js 22 or newer
+- npm 10.8.2 or newer
 
-## Install node modules
+## Install dependencies
 
-- `npm i`
+```bash
+npm install
+```
 
-## Build
+The extension uses Ayey and `ts-commands` as peer dependencies. npm installs them for local development so the extension can be type-checked and tested.
 
-- `npm run build`
+## Build and test
 
-## Development
+```bash
+npm run build
+npm test
+```
 
-- `npm run dev`
-- View the [Development Guide](./development.md)
+To try the built package, set `AYEY_EXTENSIONS` to the directory containing the extension's project directory and run one of its command keys with Ayey.

@@ -1,17 +1,23 @@
-# Deployment Guide
+# Deployment
 
-## Publishing
+## Verify the package
+
+Before publishing, run the checks and build:
 
 ```bash
-# Build for production
+npm run test:ci
 npm run build
+npm pack --dry-run
+```
 
-# Test build output
-npm run preview
+Check that the package metadata, peer dependency ranges, command keys, and published files are correct. The build output in `dist/` is the package entry point used by Ayey.
 
-# Run full test suite
-npm run test
+## Publish
 
-# Publish to npm
+Publish to the configured npm registry when the package is ready:
+
+```bash
 npm publish
 ```
+
+Consumers must install the extension and ensure its package directory is an immediate subdirectory of the path in `AYEY_EXTENSIONS`. They also need a compatible Ayey installation to provide the extension API.

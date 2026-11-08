@@ -1,7 +1,7 @@
 {
 	"name": "{{ remrg:var project-name }}",
 	"version": "0.1.0",
-	"description": "",
+	"description": "A TypeScript extension for Ayey",
 	"author": "{{ remrg:var organization }}",
 	"license": "{{ remrg:var license }}",
 	"type": "module",
@@ -22,7 +22,10 @@
 		"node": ">=22.0.0",
 		"npm": ">=10.8.2"
 	},
-	"dependencies": {},
+	"peerDependencies": {
+		"ayey": "^1.0.0",
+		"ts-commands": "^2.2.1"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^22.19.17",
@@ -30,18 +33,23 @@
 		"@typescript-eslint/parser": "^8.57.2",
 		"@vitest/coverage-v8": "^4.1.2",
 		"@vitest/ui": "^4.1.2",
+		"ayey": "^1.0.0",
 		"eslint": "^10.1.0",
 		"fast-glob": "^3.3.3",
 		"globals": "^17.6.0",
 		"prettier": "^3.8.1",
 		"prettier-plugin-brace-style": "^0.10.1",
 		"terser": "^5.46.1",
+		"ts-commands": "^2.2.1",
 		"typescript": "^5.9.3",
 		"vite": "^8.0.9",
 		"vite-plugin-dts": "^4.5.4",
 		"vitest": "^4.1.2"
 	},
-	"keywords": [],
+	"keywords": [
+		"ayey",
+		"ayey-extension"
+	],
 	"main": "./dist/src/index.cjs",
 	"module": "./dist/src/index.mjs",
 	"types": "./dist/src/index.d.ts",
@@ -52,12 +60,6 @@
 			"import": "./dist/src/index.mjs",
 			"require": "./dist/src/index.cjs",
 			"default": "./dist/src/index.mjs"
-		},
-		"./*": {
-			"types": "./dist/src/*/index.d.ts",
-			"import": "./dist/src/*/index.mjs",
-			"require": "./dist/src/*/index.cjs",
-			"default": "./dist/src/*/index.mjs"
 		}
 	},
 	"files": [

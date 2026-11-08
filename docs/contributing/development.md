@@ -1,19 +1,29 @@
 # Development
 
-## Setup
+Start with the [Setup Guide](./setup.md). The sample command is defined in [`src/commands/hello.ts`](../../src/commands/hello.ts), and its `commands` export is in [`src/index.ts`](../../src/index.ts).
 
-Follow the [Setup Guide](./setup.md) to set-up your project.
+## Validation
 
-## Development
+Run the complete local validation suite:
 
-- Follow the [Contributing Guide](../../CONTRIBUTING.md).
-- Run `npm run dev`
+```bash
+npm test
+```
 
-## Code Analysis, Linting & Formatting
+Build the ESM, CommonJS, and declaration outputs:
 
-Run `npm run lint` before you commit your code.
+```bash
+npm run build
+```
 
-## Testing & Validation
+For CI, `npm run test:ci` runs formatting and lint checks without modifying files, followed by type-checking and unit tests.
 
-- Run `npm test` to lint & test your code.
-- Run `npm run build` to build for production and `npm run preview` for a local server (do not expose this local server)
+## Try the extension
+
+After building, set `AYEY_EXTENSIONS` to the parent directory containing this project and invoke a command, for example:
+
+```bash
+AYEY_EXTENSIONS=/path/to/extensions ayey example:hello Ada
+```
+
+See the [extension entry point guide](../guides/public-exports.md) before adding commands or changing the package entry point.

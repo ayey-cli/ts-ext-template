@@ -13,10 +13,18 @@ const pkg = JSON.parse(
 const entries = glob.sync(['src/**/*.ts', 'src/**/*.tsx'], {
 	ignore: ['**/*.test.ts', '**/*.spec.ts'],
 });
+const externalDependencies = [
+	...new Set([
+		...Object.keys(pkg.dependencies ?? {}),
+		...Object.keys(pkg.peerDependencies ?? {}),
+	]),
+];
 
 export default defineConfig({
 	plugins: [
 		dts({
+			entryRoot: '.',
+			include: ['src/**/*.ts', 'src/**/*.tsx'],
 			outDir: 'dist',
 		}),
 	],
@@ -36,6 +44,7 @@ export default defineConfig({
 
 	// Build configuration
 	build: {
+		emptyOutDir: true,
 		outDir: 'dist',
 		target: 'es2022',
 		lib: {
@@ -49,11 +58,10 @@ export default defineConfig({
 		},
 		sourcemap: false,
 		rollupOptions: {
-			// External dependencies that shouldn't be bundled
-			external: [
-				...Object.keys(pkg.dependencies || {}),
-				...Object.keys(pkg.peerDependencies || {}),
-			].map((dep) => new RegExp(`^${dep}(/.*)?$`)),
+			external: (id) =>
+				externalDependencies.some(
+					(dependency) => id === dependency || id.startsWith(`${dependency}/`)
+				),
 			output: [
 				{
 					format: 'es',

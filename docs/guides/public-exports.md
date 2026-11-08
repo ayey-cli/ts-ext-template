@@ -1,51 +1,47 @@
-# Public Exports Guide
+# Extension Entry Point and Commands
 
-This guide covers best practices for exporting public functionality from the library.
+Ayey extensions use `exports` or `main` entry point; alternatively, it must provide `index.mjs`, `index.js`, or `index.cjs` at its root.
 
-## Exporting
+The loaded module must export a `commands` array. Every item must be a command class extending `Command` from `ayey/extension-api` or `ts-commands`.
 
-Export functionality by including an index.ts file
+## Define a command
 
-e.g.
+The starter command in [`src/commands/hello.ts`](../../src/commands/hello.ts) shows the required class properties, a positional string argument, input validation, and output:
 
-### Create a Button
+```ts
+import { Command, OptionType, type ParsedArguments } from 'ayey/extension-api';
 
-`src/components/button/button.ts`
+export class HelloCommand extends Command {
+	override key = 'example:hello';
+	override description = 'Greet someone by name';
 
-```typescript
-export function Button() {
-	console.log('Button!');
+	override positional = [
+		{
+			key: 'name',
+			type: OptionType.string,
+			description: 'Name of the person to greet',
+		},
+	];
+
+	override async handle(args: ParsedArguments): Promise<void> {
+		const name = args['name'];
+		if (typeof name !== 'string' || name.trim().length === 0) {
+			throw new Error('A name is required.');
+		}
+
+		process.stdout.write(`Hello, ${name.trim()}!\n`);
+	}
 }
 ```
 
-### Export the Button module
+## Export commands
 
-`src/components/button/index.ts`
+Export the command constructors in a named `commands` array:
 
-```typescript
-export { Button } from './button';
+```ts
+export const commands = [HelloCommand];
 ```
 
-### Include a barrel export
+## Package dependencies
 
-`src/components/index.ts`
-
-```typescript
-export * from './button';
-```
-
-### Export from the root
-
-`src/index.ts`
-
-```typescript
-export * from './components';
-```
-
-## Notes
-
-- **index.ts files are the only files which are exported**
-- **Consumers import from folders** e.g. `export { Button } from 'my-lib/components/button';` or `'my-lib/components';`
-- **Use named exports** e.g. `export { MyClass } from './MyClass';`
-- **Avoid default exports** to ensure better tree-shaking and type inference for consumers
-- **Group related exports** in index files when you have multiple related exports
+Declare both `ayey` and `ts-commands` as peer dependencies. This makes the extension's required host APIs explicit and avoids bundling another copy of those APIs into the extension. Keep them in development dependencies as well when you need their types and APIs to build and test locally.
