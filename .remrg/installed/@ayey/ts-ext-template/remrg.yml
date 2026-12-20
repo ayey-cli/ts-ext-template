@@ -2,7 +2,7 @@ name: ayey/ts-ext-template
 
 version: 1.0.0
 description: TypeScript Ayey extension template
-url: git@github.com:ayey/ts-ext-template.git
+url: git@github.com:ayey-cli/ts-ext-template.git
 type: feature
 license: AGPL
 access: public
