@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { isBuiltin } from 'node:module';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import dts from 'vite-plugin-dts';
@@ -59,6 +60,7 @@ export default defineConfig({
 		sourcemap: false,
 		rollupOptions: {
 			external: (id) =>
+				isBuiltin(id) ||
 				externalDependencies.some(
 					(dependency) => id === dependency || id.startsWith(`${dependency}/`)
 				),
